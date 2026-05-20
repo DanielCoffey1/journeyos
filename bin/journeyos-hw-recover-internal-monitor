@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# journeyos:summary=Clear the internal-monitor-disable toggle if no external display is connected.
+
+TOGGLE="$HOME/.local/state/journeyos/toggles/hypr/internal-monitor-disable.lua"
+
+if [[ -f $TOGGLE ]] && ! journeyos-hw-external-monitors; then
+  rm -f "$TOGGLE"
+fi

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite the user config for hyprlock with the JourneyOS default.
+
+journeyos-refresh-config hypr/hyprlock.conf

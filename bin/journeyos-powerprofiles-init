@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# journeyos:summary=Set the correct power profile on boot based on current AC/battery state.
+
+if journeyos-battery-present && ! journeyos-ac-present; then
+  journeyos-powerprofiles-set battery
+else
+  journeyos-powerprofiles-set ac
+fi

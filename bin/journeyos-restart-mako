@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Reload mako configuration (used by the JourneyOS theme switching).
+
+makoctl reload

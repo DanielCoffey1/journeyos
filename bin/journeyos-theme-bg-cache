@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# journeyos:summary=Cache background switcher thumbnails for the current theme
+
+theme_name=$(cat "$HOME/.config/journeyos/current/theme.name" 2>/dev/null)
+
+journeyos-menu-images \
+  --cache-only \
+  "$HOME/.config/journeyos/current/theme/backgrounds" \
+  "$HOME/.config/journeyos/backgrounds/$theme_name"

@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite the user configs for the Walker application launcher (which also powers the JourneyOS Menu) and restart the services.
+
+mkdir -p ~/.config/autostart/
+cp $JOURNEYOS_PATH/default/walker/walker.desktop ~/.config/autostart/
+
+# And restarts if it crashes or is killed
+mkdir -p ~/.config/systemd/user/app-walker@autostart.service.d/
+cp $JOURNEYOS_PATH/default/walker/restart.conf ~/.config/systemd/user/app-walker@autostart.service.d/restart.conf
+
+systemctl --user daemon-reload
+
+# Refresh configs
+journeyos-refresh-config walker/config.toml
+journeyos-refresh-config elephant/calc.toml
+journeyos-refresh-config elephant/desktopapplications.toml
+
+# Link all elephant menus
+mkdir -p ~/.config/elephant/menus
+for menu in $JOURNEYOS_PATH/default/elephant/*.lua; do
+  ln -snf "$menu" ~/.config/elephant/menus/"$(basename "$menu")"
+done
+
+# Restart service
+journeyos-restart-walker

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Restart the hyprsunset service (used for blue light filtering/night light).
+
+journeyos-restart-app hyprsunset

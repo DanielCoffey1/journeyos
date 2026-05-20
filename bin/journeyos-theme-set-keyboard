@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# journeyos:summary=Apply the current theme keyboard color to supported keyboards
+# journeyos:hidden=true
+
+journeyos-theme-set-keyboard-asus-rog
+journeyos-theme-set-keyboard-f16

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Detect ASUS ExpertBook B9406 series laptops on Intel Panther Lake.
+
+journeyos-hw-match "B9406" && journeyos-hw-intel-ptl

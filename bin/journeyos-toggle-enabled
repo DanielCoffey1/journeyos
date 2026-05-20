@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Check if a toggle is enabled (flag file exists)
+# journeyos:args=<flag-name>
+
+[[ -f "$HOME/.local/state/journeyos/toggles/$1" ]]

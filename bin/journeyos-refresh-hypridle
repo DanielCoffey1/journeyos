@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite the user config for hypridle with the JourneyOS default and restart the service.
+
+journeyos-refresh-config hypr/hypridle.conf
+journeyos-restart-hypridle

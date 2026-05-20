@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# journeyos:summary=Install Heroic Games Launcher (Epic, GOG, Amazon Prime Gaming) with graphics drivers.
+# journeyos:requires-sudo=true
+
+set -e
+
+echo "Installing Heroic Games Launcher..."
+journeyos-pkg-add heroic-games-launcher-bin
+journeyos-install-gaming-gpu-lib32
+
+setsid gtk-launch heroic >/dev/null 2>&1 &

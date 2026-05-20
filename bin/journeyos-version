@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Print the installed JourneyOS version
+
+cat $JOURNEYOS_PATH/version

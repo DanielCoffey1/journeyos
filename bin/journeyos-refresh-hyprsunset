@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite the user config for hyprsunset with the JourneyOS default and restart the service.
+
+journeyos-refresh-config hypr/hyprsunset.conf
+journeyos-restart-hyprsunset

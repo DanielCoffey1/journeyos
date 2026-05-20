@@ -1,0 +1,30 @@
+#!/bin/bash
+
+# journeyos:summary=Edit, set, or reset screensaver branding
+# journeyos:group=branding
+# journeyos:name=screensaver
+# journeyos:args=<image|text|reset>
+# journeyos:examples=journeyos branding screensaver image | journeyos branding screensaver text | journeyos branding screensaver reset
+
+set -euo pipefail
+
+SOURCE_DIR="${XDG_PICTURES_DIR:-$HOME/Pictures}"
+
+case "${1:-}" in
+image)
+  image=$(journeyos-menu-file "Pick png/svg from $SOURCE_DIR" "${SOURCE_DIR}" "svg png")
+  if [[ -n $image ]] && journeyos-transcode-ascii "$image" ~/.config/journeyos/branding/screensaver.txt; then
+    journeyos-launch-screensaver force >/dev/null 2>&1
+  fi
+  ;;
+text)
+  journeyos-launch-editor ~/.config/journeyos/branding/screensaver.txt >/dev/null 2>&1 && journeyos-launch-screensaver force >/dev/null 2>&1
+  ;;
+reset)
+  cp "$JOURNEYOS_PATH/logo.txt" ~/.config/journeyos/branding/screensaver.txt && journeyos-launch-screensaver force >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: journeyos-branding-screensaver <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

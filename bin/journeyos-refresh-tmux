@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite the user tmux config with the JourneyOS default and reload tmux.
+
+journeyos-refresh-config tmux/tmux.conf
+journeyos-restart-tmux

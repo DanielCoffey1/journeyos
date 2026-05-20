@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# journeyos:summary=Launch a floating terminal with the JourneyOS presentation wrapper
+# journeyos:args=<command>
+
+cmd="$*"
+exec setsid uwsm-app -- xdg-terminal-exec --app-id=org.journeyos.terminal --title=JourneyOS -e bash -c "journeyos-show-logo; $cmd; if (( \$? != 130 )); then journeyos-show-done; fi"

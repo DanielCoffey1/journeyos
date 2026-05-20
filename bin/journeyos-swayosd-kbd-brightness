@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# journeyos:summary=Display keyboard brightness level using SwayOSD on the current monitor.
+# journeyos:args=<0-100>
+# journeyos:examples=journeyos swayosd kbd brightness 0 | journeyos swayosd kbd brightness 50 | journeyos swayosd kbd brightness 100
+
+percent="$1"
+
+progress="$(awk -v p="$percent" 'BEGIN{printf "%.2f", p/100}')"
+[[ $progress == "0.00" ]] && progress="0.01"
+
+journeyos-swayosd-client \
+  --custom-icon keyboard-brightness-symbolic \
+  --custom-progress "$progress" \
+  --custom-progress-text "${percent}%"

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Launch the JourneyOS audio controls TUI (provided by wiremix).
+
+journeyos-launch-or-focus-tui wiremix

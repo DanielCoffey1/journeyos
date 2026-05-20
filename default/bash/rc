@@ -1,0 +1,6 @@
+source ~/.local/share/journeyos/default/bash/envs
+source ~/.local/share/journeyos/default/bash/shell
+source ~/.local/share/journeyos/default/bash/aliases
+source ~/.local/share/journeyos/default/bash/functions
+source ~/.local/share/journeyos/default/bash/init
+[[ $- == *i* ]] && bind -f ~/.local/share/journeyos/default/bash/inputrc

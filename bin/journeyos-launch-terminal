@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Launch a terminal in the active terminal's current directory
+# journeyos:args=[command...]
+
+exec setsid uwsm-app -- xdg-terminal-exec --dir="$(journeyos-cmd-terminal-cwd)" "$@"

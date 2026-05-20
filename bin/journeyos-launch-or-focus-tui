@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# journeyos:summary=Launch a TUI or focus an existing terminal window for it
+# journeyos:args=<command> [args...]
+
+APP_ID="org.journeyos.$(basename "$1")"
+LAUNCH_COMMAND="journeyos-launch-tui $@"
+
+exec journeyos-launch-or-focus "$APP_ID" "$LAUNCH_COMMAND"

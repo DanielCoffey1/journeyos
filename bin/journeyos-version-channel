@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# journeyos:summary=Print the active JourneyOS release channel
+
+# JourneyOS does not currently run a custom pacman mirror or package repository,
+# so there is no channel concept yet. This is a stub kept so dependent commands
+# (e.g. journeyos-version) still resolve.
+echo "local"

@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# journeyos:summary=Reset all JourneyOS user configs to the defaults
+# journeyos:requires-sudo=true
+
+set -e
+
+# Overwrite all user configs with the JourneyOS defaults.
+
+if (( EUID == 0 )); then
+  echo "Error: This script should not be run as root"
+  exit 1
+fi
+
+echo "Resetting all JourneyOS configs"
+cp -R ~/.local/share/journeyos/config/* ~/.config/
+cp ~/.local/share/journeyos/default/bashrc ~/.bashrc
+echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' | tee ~/.bash_profile >/dev/null
+
+$(bash $JOURNEYOS_PATH/install/config/theme.sh)
+
+journeyos-refresh-limine
+journeyos-refresh-plymouth
+journeyos-nvim-setup

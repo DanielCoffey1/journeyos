@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Launch the fastfetch TUI that gives information about the current system.
+
+exec journeyos-launch-or-focus-tui "bash -c 'fastfetch; read -n 1 -s'"

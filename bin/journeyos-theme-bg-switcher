@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# journeyos:summary=Open the JourneyOS background switcher
+# journeyos:group=theme
+# journeyos:name=bg-switcher
+# journeyos:aliases=journeyos background
+
+JOURNEYOS_PATH=${JOURNEYOS_PATH:-$HOME/.local/share/journeyos}
+theme_name=$(cat "$HOME/.config/journeyos/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.config/journeyos/current/background" 2>/dev/null)
+
+journeyos-menu-images \
+  --selected "$current_background" \
+  "$HOME/.config/journeyos/current/theme/backgrounds" \
+  "$HOME/.config/journeyos/backgrounds/$theme_name"

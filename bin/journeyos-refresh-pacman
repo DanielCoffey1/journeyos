@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# journeyos:summary=Refresh pacman package databases and upgrade all packages
+# journeyos:requires-sudo=true
+
+# JourneyOS does not currently ship a custom pacman.conf or mirrorlist, so this
+# command just syncs the user's existing pacman setup. If you later add custom
+# repos/mirrors under default/pacman/, restore the copy-from-defaults flow.
+
+journeyos-hook pre-refresh-pacman
+
+sudo pacman -Syyuu --noconfirm

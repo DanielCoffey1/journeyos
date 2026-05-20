@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# journeyos:summary=Install Zed Editor and configure it with the current JourneyOS theme
+
+echo "Installing Zed Editor..."
+journeyos-pkg-add zed omazed
+
+# Apply JourneyOS theme to Zed
+omazed setup
+
+setsid gtk-launch dev.zed.Zed

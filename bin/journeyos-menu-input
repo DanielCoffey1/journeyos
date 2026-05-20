@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# journeyos:summary=Prompt for text input with Walker
+# journeyos:group=menu
+# journeyos:name=input
+# journeyos:args=prompt [walker args...]
+# journeyos:examples=journeyos menu input Reminder|journeyos-menu-input "Reminder in minutes" --width 400
+
+set -euo pipefail
+
+prompt="${1:-Input}"
+if (( $# > 0 )); then
+  shift
+fi
+
+journeyos-launch-walker --dmenu --inputonly --width 295 --minheight 1 --maxheight 1 -p "$prompt…" "$@" 2>/dev/null

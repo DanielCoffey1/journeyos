@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# journeyos:summary=Wake displays and restore brightness after idle
+# journeyos:group=system
+# journeyos:name=wake
+# journeyos:examples=journeyos system wake
+
+journeyos-brightness-display on
+journeyos-brightness-keyboard restore

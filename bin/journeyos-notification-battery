@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Show the current battery status notification
+
+journeyos-notification-send -g 󰁹 -u low "$(journeyos-battery-status)"

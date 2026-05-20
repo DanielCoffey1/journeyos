@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Restart the hypridle service (used for idle detection and auto-lock).
+
+journeyos-restart-app hypridle

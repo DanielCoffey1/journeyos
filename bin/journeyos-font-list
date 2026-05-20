@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=List available monospace fonts
+# journeyos:examples=journeyos font list | journeyos font set "CaskaydiaMono Nerd Font"
+
+fc-list :spacing=100 -f "%{family[0]}\n" | grep -v -i -E 'emoji|signwriting|journeyos' | sort -u

@@ -1,0 +1,89 @@
+#!/bin/bash
+
+# journeyos:summary=Show JourneyOS bin metadata fields and defaults
+# journeyos:args=[--json]
+
+set -euo pipefail
+
+show_json() {
+  jq -n '{
+    ok: true,
+    defaults: {
+      group: "first filename segment after journeyos-",
+      name: "remaining filename segments with dashes converted to spaces",
+      route: "journeyos <group> <name>",
+      binary: "filename",
+      requires_sudo: false
+    },
+    fields: [
+      {name: "summary", required: true, type: "string", note: "One-line human and agent-facing description."},
+      {name: "group", required: false, type: "string", note: "Only set when the route group should differ from the filename-derived group."},
+      {name: "name", required: false, type: "string", note: "Only set when the route name should differ from the filename-derived name. May be empty for root commands."},
+      {name: "args", required: false, type: "string", note: "Only set when the command accepts arguments."},
+      {name: "examples", required: false, type: "string", note: "Pipe-separated examples."},
+      {name: "aliases", required: false, type: "string", note: "Pipe-separated alternate routes, e.g. journeyos screenshot."},
+      {name: "requires-sudo", required: false, type: "true", default: false, note: "Only include when true."},
+      {name: "hidden", required: false, type: "true", default: false, note: "Hide from default command listings; visible with --all."}
+    ]
+  }'
+}
+
+show_help() {
+  cat <<'EOF'
+JourneyOS bin metadata
+
+Metadata lives in the top comment block of each executable bin/journeyos-* file.
+Keep it slim: define only fields that are required or override defaults.
+
+Required:
+  # journeyos:summary=<one-line description>
+
+Inferred defaults:
+  group         first filename segment after journeyos-
+  name          remaining filename segments, with dashes converted to spaces
+  route         journeyos <group> <name>
+  binary        filename
+  requires-sudo false
+  hidden        false
+
+Optional fields:
+  # journeyos:group=<group>                  route override only
+  # journeyos:name=<name>                    route override only; may be empty
+  # journeyos:args=<args>                    only if the command accepts args
+  # journeyos:examples=<cmd> | <cmd>         pipe-separated examples
+  # journeyos:aliases=<route> | <route>      pipe-separated alternate routes
+  # journeyos:requires-sudo=true             only when true
+  # journeyos:hidden=true                    hide from default command listings
+
+Do not define:
+  binary      inferred from filename
+  usage       derived from route + args
+  false flags or empty args
+
+Examples:
+  # journeyos:summary=Restart Walker and related user services
+
+  # journeyos:summary=Take a screenshot
+  # journeyos:group=capture
+  # journeyos:args=[smart|region|windows|fullscreen] [slurp|copy] [--editor=<name>]
+  # journeyos:examples=journeyos screenshot | journeyos capture screenshot region
+  # journeyos:aliases=journeyos screenshot
+EOF
+}
+
+case "${1:-}" in
+--json)
+  show_json
+  ;;
+--help | -h)
+  show_help
+  ;;
+"")
+  show_help
+  ;;
+*)
+  echo "Unknown option: $1" >&2
+  show_help >&2
+  exit 2
+  ;;
+esac

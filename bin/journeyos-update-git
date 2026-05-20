@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# journeyos:summary=Pull the latest JourneyOS git changes
+
+set -e
+
+echo -e "\e[32mUpdate JourneyOS\e[0m"
+
+journeyos-update-time
+
+# Suppress Hyprland config errors while git updates default config files mid-pull
+hyprctl keyword debug:suppress_errors true &>/dev/null || true
+hyprctl eval 'hl.config({ debug = { suppress_errors = true } })' &>/dev/null || true
+
+git -C $JOURNEYOS_PATH pull --autostash
+git -C $JOURNEYOS_PATH --no-pager diff --check || git -C $JOURNEYOS_PATH reset --merge
+
+hyprctl reload &>/dev/null || true

@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# journeyos:summary=Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the JourneyOS defaults.
+
+journeyos-refresh-config hypr/.luarc.json
+journeyos-refresh-config hypr/autostart.lua
+journeyos-refresh-config hypr/bindings.lua
+journeyos-refresh-config hypr/input.lua
+journeyos-refresh-config hypr/looknfeel.lua
+journeyos-refresh-config hypr/hyprland.lua
+journeyos-refresh-config hypr/monitors.lua
+bash "$JOURNEYOS_PATH/install/config/journeyos-toggles.sh"
+bash "$JOURNEYOS_PATH/install/config/detect-keyboard-layout.sh"

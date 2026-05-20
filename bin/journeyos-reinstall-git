@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# journeyos:summary=Reinstall the stable JourneyOS source directory from git
+
+set -e
+
+# Reinstall the JourneyOS configuration directory from the git source.
+
+git clone --depth=1 --branch master "https://github.com/DanielCoffey1/journeyos.git" ~/.local/share/journeyos-new >/dev/null
+mv $JOURNEYOS_PATH ~/.local/share/journeyos-old
+mv ~/.local/share/journeyos-new $JOURNEYOS_PATH

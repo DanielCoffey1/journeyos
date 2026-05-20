@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Print the current JourneyOS git branch
+
+echo $(git -C "$JOURNEYOS_PATH" rev-parse --abbrev-ref HEAD)

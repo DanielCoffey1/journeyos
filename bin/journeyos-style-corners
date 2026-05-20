@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# journeyos:summary=Set Hyprland, Hyprlock, Mako, and Walker corners to sharp or round
+# journeyos:args=<sharp|round>
+# journeyos:examples=journeyos style corners round | journeyos style corners sharp
+
+if [[ $1 != "sharp" && $1 != "round" ]]; then
+  echo "Usage: journeyos-style-corners <sharp|round>"
+  exit 1
+fi
+
+journeyos-style-corners-hyprland "$1"
+journeyos-style-corners-hyprlock "$1"
+journeyos-style-corners-mako "$1"
+journeyos-style-corners-walker "$1"
+
+case $1 in
+  sharp) journeyos-notification-send "Sharp corners enabled" -g 󰝣 ;;
+  round) journeyos-notification-send "Round corners enabled" -g 󰘇 ;;
+esac

@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# journeyos:summary=No-op now that journeyos-update-perform is responsible for idle management.
+# journeyos:hidden=true

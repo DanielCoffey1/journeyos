@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# journeyos:summary=Run the full JourneyOS update pipeline
+# journeyos:requires-sudo=true
+
+set -e
+
+# Ensure screensaver/sleep doesn't set in during updates
+hyprctl dispatch 'hl.dsp.window.tag({ tag = "+noidle" })' &>/dev/null || hyprctl dispatch tagwindow +noidle &>/dev/null || true
+
+# Perform all update steps
+journeyos-update-keyring
+journeyos-update-available-reset
+journeyos-update-system-pkgs
+journeyos-migrate
+journeyos-update-aur-pkgs
+journeyos-update-orphan-pkgs
+journeyos-hook post-update
+
+journeyos-update-analyze-logs
+
+journeyos-update-restart
+
+# Re-enable screensaver/sleep after updates
+hyprctl dispatch 'hl.dsp.window.tag({ tag = "-noidle" })' &>/dev/null || hyprctl dispatch tagwindow -- -noidle &>/dev/null || true

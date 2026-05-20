@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Launch the JourneyOS wifi controls (provided by the Impala TUI).
+
+rfkill unblock wifi
+journeyos-launch-or-focus-tui impala

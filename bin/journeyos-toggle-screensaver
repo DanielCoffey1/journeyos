@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# journeyos:summary=Toggle screensaver availability
+
+journeyos-toggle \
+  --enabled-notification "󱄄   Screensaver disabled" \
+  --disabled-notification "󱄄   Screensaver enabled" \
+  screensaver-off

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# journeyos:summary=Show the current weather notification
+
+journeyos-notification-send -g $(journeyos-weather-icon) -u low "$(journeyos-weather-status)"

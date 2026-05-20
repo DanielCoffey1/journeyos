@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# journeyos:summary=Refresh the SDDM theme from default
+# journeyos:requires-sudo=true
+
+sudo rm -rf /usr/share/sddm/themes/journeyos
+sudo cp -r $JOURNEYOS_PATH/default/sddm/journeyos /usr/share/sddm/themes/journeyos

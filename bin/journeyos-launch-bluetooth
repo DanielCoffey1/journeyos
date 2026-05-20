@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# journeyos:summary=Launch the JourneyOS bluetooth controls TUI (provided by bluetui).
+
+rfkill unblock bluetooth
+exec journeyos-launch-or-focus-tui bluetui
